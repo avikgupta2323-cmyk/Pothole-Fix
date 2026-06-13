@@ -1,4 +1,8 @@
+import sys
 from pathlib import Path
+
+# Ensure the parent directory is in the Python path for module resolution
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import streamlit as st
 
