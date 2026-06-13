@@ -1,12 +1,19 @@
+import sys
 import imghdr
 import uuid
 from pathlib import Path
 
 from PIL import Image, ImageOps
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+# Get the directory of the current file and ensure parent is in path
+CURRENT_DIR = Path(__file__).resolve().parent
+BASE_DIR = CURRENT_DIR.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+# Create uploads directory if it doesn't exist
 UPLOAD_DIR = BASE_DIR / "uploads"
-UPLOAD_DIR.mkdir(exist_ok=True)
+UPLOAD_DIR.mkdir(exist_ok=True, parents=True)
 ALLOWED_TYPES = {"jpeg": ".jpg", "png": ".png", "webp": ".webp"}
 
 
